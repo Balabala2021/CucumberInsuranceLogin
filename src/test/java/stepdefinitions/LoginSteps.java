@@ -47,10 +47,19 @@ public class LoginSteps {
 
     @Then("user should see the Dashboard")
     public void userShouldSeeTheDashboard() {
-        String bannerText = driver.findElement(By.id("flash")).getText();
+    	String bannerText = driver.findElement(By.id("flash")).getText();
         Assert.assertTrue("Dashboard login success message was not displayed!",
-                bannerText.contains("You logged into a secure area!"));
+                bannerText.contains("Welcome to Insurance Dashboard"));
+        Assert.assertTrue("Logout button should be visible on Dashboard!",
+                driver.findElement(By.cssSelector("a[href='/logout']")).isDisplayed());
     }
+    
+//    @Then("user should see the Dashboard")
+//    public void userShouldSeeTheDashboard() {
+//        String bannerText = driver.findElement(By.id("flash")).getText();
+//        Assert.assertTrue("Dashboard login success message was not displayed!",
+//                bannerText.contains("You logged into a secure area!"));
+//    }
 
     @Then("user should see an invalid login error message")
     public void userShouldSeeAnInvalidLoginErrorMessage() {
